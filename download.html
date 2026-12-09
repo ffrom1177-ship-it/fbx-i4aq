@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="تحميل تطبيق FBX IRAQ الرسمي">
+<title>FBX IRAQ | تحميل التطبيق</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.download-page{max-width:850px;margin:35px auto;padding:20px}
+.download-card{background:#151515;border:1px solid #57431d;border-radius:18px;padding:25px;margin:20px 0}
+.gold{color:#e5bd64}
+.app-logo{width:90px;height:90px;border-radius:22px;background:linear-gradient(135deg,#f3d98b,#9b7025);display:grid;place-items:center;color:#111;font-size:27px;font-weight:900;margin:auto}
+.download-page h1{text-align:center;font-size:34px}
+.subtitle{text-align:center;color:#aaa}
+.version-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px 0}
+.info-box{background:#222;padding:14px;border-radius:10px;text-align:center}
+.info-box small{display:block;color:#aaa;margin-bottom:7px}
+.download-button{display:block;text-align:center;background:linear-gradient(120deg,#f3d98b,#b78632);color:#111;padding:17px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:18px}
+.download-button.disabled{opacity:.45;pointer-events:none}
+.section-title{color:#e5bd64;border-bottom:1px solid #44361e;padding-bottom:12px}
+.feature-list li,.install-list li{padding:9px;color:#ddd}
+.notice{background:#292213;border-right:4px solid #d6ad52;padding:14px;border-radius:8px;color:#e9d9b6}
+@media(max-width:550px){.version-info{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">FBX</span><span>IRAQ</span></div>
+  <div class="top-actions">الموقع الرسمي</div>
+</header>
+
+<main class="download-page">
+  <div class="app-logo">FBX</div>
+  <h1>FBX <span class="gold">IRAQ</span></h1>
+  <p class="subtitle">منصة القنوات المباشرة والترفيه</p>
+
+  <section class="download-card">
+    <div class="notice">الإصدار الرسمي لتطبيق FBX IRAQ</div>
+    <h2 class="gold">FBX IRAQ — الإصدار <span id="version">1.0.0</span></h2>
+    <p>تابع قنواتك المفضلة من واجهة واحدة سهلة الاستخدام.</p>
+
+    <div class="version-info">
+      <div class="info-box"><small>الإصدار</small><b id="versionBox">1.0.0</b></div>
+      <div class="info-box"><small>Build</small><b id="build">1</b></div>
+      <div class="info-box"><small>حجم الملف</small><b id="size">غير محدد</b></div>
+    </div>
+
+    <a id="downloadButton" class="download-button disabled" href="#" aria-disabled="true">⬇ تحميل التطبيق APK</a>
+    <p id="downloadNote" class="subtitle">سيتم تفعيل التحميل بعد نشر ملف APK.</p>
+  </section>
+
+  <section class="download-card">
+    <h2 class="section-title">مميزات التطبيق</h2>
+    <ul class="feature-list" id="features">
+      <li>قنوات رياضية وترفيهية.</li>
+      <li>بحث وتصنيفات ومفضلة.</li>
+      <li>مشغل فيديو يدعم HLS.</li>
+    </ul>
+  </section>
+
+  <section class="download-card">
+    <h2 class="section-title">طريقة التثبيت</h2>
+    <ol class="install-list" id="instructions">
+      <li>حمّل ملف APK من رابط التحميل الرسمي.</li>
+      <li>افتح الملف على هاتف Android.</li>
+      <li>اسمح بالتثبيت من هذا المصدر إذا طُلب منك.</li>
+      <li>افتح التطبيق واستمتع.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>FBX IRAQ © 2026</footer>
+
+<script>
+async function loadAppInfo(){
+  try{
+    const response=await fetch('./data/app.json');
+    if(!response.ok)throw new Error('تعذر تحميل المعلومات');
+    const app=await response.json();
+
+    document.getElementById('version').textContent=app.version||'1.0.0';
+    document.getElementById('versionBox').textContent=app.version||'1.0.0';
+    document.getElementById('build').textContent=app.build||'1';
+    document.getElementById('size').textContent=app.size||'غير محدد';
+
+    const features=document.getElementById('features');
+    features.replaceChildren();
+    (app.features||[]).forEach(item=>{
+      const li=document.createElement('li');
+      li.textContent=item;
+      features.appendChild(li);
+    });
+
+    const instructions=document.getElementById('instructions');
+    instructions.replaceChildren();
+    (app.instructions||[]).forEach(item=>{
+      const li=document.createElement('li');
+      li.textContent=item;
+      instructions.appendChild(li);
+    });
+
+    if(app.download_url){
+      const button=document.getElementById('downloadButton');
+      button.href=app.download_url;
+      button.classList.remove('disabled');
+      button.removeAttribute('aria-disabled');
+      button.textContent='⬇ تحميل التطبيق APK';
+      document.getElementById('downloadNote').textContent='رابط التحميل الرسمي';
+    }
+  }catch(error){
+    document.getElementById('downloadNote').textContent='تعذر تحميل معلومات الإصدار حالياً.';
+  }
+}
+loadAppInfo();
+</script>
+</body>
+</html>
